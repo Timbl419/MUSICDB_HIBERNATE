@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <persistence-unit name="music-pu" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>com.music.entity.User</class>
+        <class>com.music.entity.Genre</class>
+        <class>com.music.entity.Artist</class>
+        <class>com.music.entity.Album</class>
+        <class>com.music.entity.Track</class>
+        <class>com.music.entity.TrackAdd</class>
+        <class>com.music.entity.Subscription</class>
+        <class>com.music.entity.Playlist</class>
+        <class>com.music.entity.ListenHist</class>
+
+        <properties>
+            <!-- Соответствует application.properties из MUSIC_JDBC -->
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:postgresql://localhost:5432/postgres"/>
+            <property name="jakarta.persistence.jdbc.user"     value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="org.postgresql.Driver"/>
+
+            <property name="hibernate.connection.provider_class"
+                      value="org.hibernate.hikaricp.internal.HikariCPConnectionProvider"/>
+            <property name="hibernate.hikari.maximumPoolSize" value="10"/>
+            <property name="hibernate.hikari.minimumIdle"     value="2"/>
+
+            <!-- Используется схема music, как в исходной БД -->
+            <property name="hibernate.default_schema" value="music"/>
+            <property name="hibernate.hbm2ddl.auto"   value="update"/>
+            <property name="hibernate.hbm2ddl.create_namespaces" value="true"/>
+            <property name="hibernate.dialect"
+                      value="org.hibernate.dialect.PostgreSQLDialect"/>
+
+            <property name="hibernate.show_sql"         value="false"/>
+            <property name="hibernate.format_sql"       value="false"/>
+            <property name="hibernate.highlight_sql"    value="false"/>
+            <property name="hibernate.use_sql_comments" value="false"/>
+
+            <property name="hibernate.jdbc.batch_size" value="25"/>
+            <property name="hibernate.order_inserts"   value="true"/>
+            <property name="hibernate.order_updates"   value="true"/>
+
+            <property name="hibernate.connection.charSet" value="UTF-8"/>
+        </properties>
+    </persistence-unit>
+</persistence>
